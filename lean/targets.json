@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-154658-DE7C-MonadicAlternationOnFiniteGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "381a53e465258a9f1dc6a7db7859324a0f71148ceaede6c6055cc1869f5477f0",
+      "source": {
+        "revision": "a862e9acc229db5ea8bdcdf7cd4e91ddc108899d",
+        "path": "README.md",
+        "sha256": "79980780a5cdd4b98e76464bb8b6af62eaa8916d83c77281894e9f1d2ee1485a",
+        "authors": [
+          "Oliver Matz",
+          "Nicole Schweikardt",
+          "Wolfgang Thomas"
+        ],
+        "locator": "Open Problem Garden, node 37448, Discussion, finite graphs",
+        "prior_credit": "The Garden cites Matz, Schweikardt and Thomas. Reiter states their graph result for undirected graphs as well as directed ones."
+      },
+      "reading": {
+        "en": {
+          "statement": "On finite simple undirected graphs the MSO-alternation hierarchy is strict. For every $k\\ge 0$ some $\\Sigma_{k+1}$ sentence has no equivalent $\\Sigma_k$ sentence.",
+          "title": "Set quantifier alternation on finite graphs",
+          "value": "Every additional alternating block increases expressive power on finite simple graphs."
+        },
+        "zh": {
+          "statement": "有限简单无向图上的单元二阶量词交替层次严格。对每个 $k\\ge 0$，存在与任何 $\\Sigma_k$ 句子都不等价的 $\\Sigma_{k+1}$ 句子。",
+          "title": "有限图上的集合量词交替",
+          "value": "在有限简单图上，每增加一个交替量词块都能表达新的性质。"
+        }
+      }
+    }
+  }
 }
