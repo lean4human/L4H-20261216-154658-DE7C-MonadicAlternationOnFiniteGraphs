@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "finite graphs",
+      "id": "graphs",
+      "lean_fragment": "∃ v : ℕ, 0 < v ∧ ∃ G : Edge37448 v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "MSO-alternation hierarchy",
+      "id": "prefix",
+      "lean_fragment": "Prefix37448 true (k+1) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "strict",
+      "id": "different",
+      "lean_fragment": "¬ (truth37448 G p Fin.elim0 ↔ truth37448 G q Fin.elim0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a862e9acc229db5ea8bdcdf7cd4e91ddc108899d",
+  "reading": {
+    "en": {
+      "contribution": "Every additional alternating block increases expressive power on finite simple graphs.",
+      "credit": "The Garden cites Matz, Schweikardt and Thomas. Reiter states their graph result for undirected graphs as well as directed ones.",
+      "motivation": "The graph language has no distinguished directions or coordinates. A grid separation must survive the change of signature.",
+      "statement": "On finite simple undirected graphs the MSO-alternation hierarchy is strict. For every $k\\ge 0$ some $\\Sigma_{k+1}$ sentence has no equivalent $\\Sigma_k$ sentence.",
+      "title": "Set quantifier alternation on finite graphs"
+    },
+    "zh": {
+      "contribution": "在有限简单图上，每增加一个交替量词块都能表达新的性质。",
+      "credit": "题库引用了 Matz、Schweikardt 和 Thomas 的结果。Reiter 明确列出其有向图和无向图版本。",
+      "motivation": "图的语言没有指定方向或坐标。需要证明换用图的语言后仍能分离。",
+      "statement": "有限简单无向图上的单元二阶量词交替层次严格。对每个 $k\\ge 0$，存在与任何 $\\Sigma_k$ 句子都不等价的 $\\Sigma_{k+1}$ 句子。",
+      "title": "有限图上的集合量词交替"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-154658-DE7C-MonadicAlternationOnFiniteGraphs",
+  "review_scope": {
+    "boundary_cases": "At level zero the syntax has no set block. One vertex and no edges is allowed. There is no order, root or connectivity assumption.",
+    "correspondence": {
+      "conclusion": "An upper sentence separates from each lower sentence on some finite graph.",
+      "correspondence": "The two conditions on G impose irreflexivity and symmetry. Renumbering transports adjacency and all predicate assignments, hence preserves truth by induction. Empty final blocks embed the lower level.",
+      "definitions": "Each finite vertex set has a numbering by Fin v. The body tests equality, adjacency and membership. Negation and conjunction generate Boolean operations. Existential vertex binding and negation give both first-order quantifiers. Each prefix block binds a tuple of vertex sets and flips the quantifier.",
+      "hypotheses": "Use a nonempty finite vertex set with equality and a single symmetric irreflexive adjacency relation. Monadic variables range over vertex sets. The first block is existential and the matrix is first-order.",
+      "reviewer": "site-review-MJFoueGX4_bfe_gfl4SHMJXPA8TwQpFzRqjjqSTtr_c",
+      "scope": "Uses the undirected graph convention in Section 2.2 of Reiter. There is no edge-set quantification. This conclusion is separate from the restricted picture question.",
+      "source_statement": "On finite simple undirected graphs the MSO-alternation hierarchy is strict. For every $k\\ge 0$ some $\\Sigma_{k+1}$ sentence has no equivalent $\\Sigma_k$ sentence."
+    },
+    "dependencies": "Mathlib finite indices, indexed inductive syntax and structural recursion. Predicate assignments range over all subsets.",
+    "domains": "Use a nonempty finite vertex set with equality and a single symmetric irreflexive adjacency relation. Monadic variables range over vertex sets. The first block is existential and the matrix is first-order.",
+    "nonvacuity": "Two vertices admit an empty relation and a relation containing both ordered pairs of distinct vertices. An existential adjacency test distinguishes them.",
+    "preparer": "site-publication-a862e9acc229db5ea8bdcdf7cd4e91ddc108899d",
+    "reviewer": "site-review-MJFoueGX4_bfe_gfl4SHMJXPA8TwQpFzRqjjqSTtr_c",
+    "source_sha256": "79980780a5cdd4b98e76464bb8b6af62eaa8916d83c77281894e9f1d2ee1485a",
+    "target_digest": "381a53e465258a9f1dc6a7db7859324a0f71148ceaede6c6055cc1869f5477f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oliver Matz",
+      "Nicole Schweikardt",
+      "Wolfgang Thomas"
+    ],
+    "locator": "Open Problem Garden, node 37448, Discussion, finite graphs",
+    "path": "README.md",
+    "prior_credit": "The Garden cites Matz, Schweikardt and Thomas. Reiter states their graph result for undirected graphs as well as directed ones.",
+    "revision": "a862e9acc229db5ea8bdcdf7cd4e91ddc108899d",
+    "sha256": "79980780a5cdd4b98e76464bb8b6af62eaa8916d83c77281894e9f1d2ee1485a"
+  },
+  "source_digest": "79980780a5cdd4b98e76464bb8b6af62eaa8916d83c77281894e9f1d2ee1485a",
+  "sources": {
+    "README.md": {
+      "sha256": "79980780a5cdd4b98e76464bb8b6af62eaa8916d83c77281894e9f1d2ee1485a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.Basic\nimport Mathlib.Data.List.Basic\n\nabbrev Edge37448 (v : ℕ) := Fin v → Fin v → Prop\n\ninductive Body37448 (sets : ℕ) : ℕ → Type\n  | same {r} (i j : Fin r) : Body37448 sets r\n  | adj {r} (i j : Fin r) : Body37448 sets r\n  | marked {r} (i : Fin r) (predicate : Fin sets) : Body37448 sets r\n  | neg {r} (p : Body37448 sets r) : Body37448 sets r\n  | conj {r} (p q : Body37448 sets r) : Body37448 sets r\n  | someVertex {r} (p : Body37448 sets (r+1)) : Body37448 sets r\n\ndef test37448 {v sets : ℕ} (G : Edge37448 v) (U : Fin sets → Set (Fin v)) :\n    {r : ℕ} → Body37448 sets r → (Fin r → Fin v) → Prop\n  | _, .same i j, e => e i = e j\n  | _, .adj i j, e => G (e i) (e j)\n  | _, .marked i s, e => e i ∈ U s\n  | _, .neg p, e => ¬ test37448 G U p e\n  | _, .conj p q, e => test37448 G U p e ∧ test37448 G U q e\n  | _, .someVertex p, e => ∃ x, test37448 G U p (Fin.cases x e)\n\ninductive Prefix37448 : Bool → ℕ → ℕ → Type\n  | body {b s} (p : Body37448 s 0) : Prefix37448 b 0 s\n  | block {b k s} (n : ℕ) (p : Prefix37448 (!b) k (n+s)) : Prefix37448 b (k+1) s\n\ndef truth37448 {v : ℕ} (G : Edge37448 v) :\n    {b : Bool} → {k s : ℕ} → Prefix37448 b k s → (Fin s → Set (Fin v)) → Prop\n  | _, _, _, .body p, U => test37448 G U p Fin.elim0\n  | b, _, _, .block n p, U =>\n      let test := fun V : Fin n → Set (Fin v) => truth37448 G p (Fin.addCases V U)\n      if b then ∃ V, test V else ∀ V, test V\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, ∃ p : Prefix37448 true (k+1) 0, ∀ q : Prefix37448 true k 0,\n    ∃ v : ℕ, 0 < v ∧ ∃ G : Edge37448 v, (∀ i, ¬ G i i) ∧\n      (∀ i j, G i j → G j i) ∧ ¬ (truth37448 G p Fin.elim0 ↔ truth37448 G q Fin.elim0)",
+    "state": "preparing",
+    "target_digest": "381a53e465258a9f1dc6a7db7859324a0f71148ceaede6c6055cc1869f5477f0"
+  },
+  "target_id": "proposition"
+}

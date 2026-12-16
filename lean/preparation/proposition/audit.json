@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "单顶点关系必为空，仍是允许的图。",
+      "clause": "graphs",
+      "conclusion": "在有限简单无向图内找到语义分歧见证。",
+      "definitions": "有限顶点上的二元关系附有对称及无自环条件。",
+      "dependencies": "顶点由有限指标编码，无须排序或网格坐标。",
+      "hypotheses": "正顶点数排除空图，容许没有边和不连通。",
+      "nonvacuity": "两个顶点间恰有一条无向边满足全部关系约束。",
+      "quantifiers": "下层句子给定后才需选择顶点数和邻接关系。",
+      "scope_and_credit": "与讨论中的有限图及所引第三页无向图定义一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "没有块时主体中不能使用未声明的集合变量。",
+      "clause": "prefix",
+      "conclusion": "下层只有当前层数的块，上层可多用一个。",
+      "definitions": "集合量词交替，顶点量化留在一阶语法中。",
+      "dependencies": "块拼接通过有限索引将新旧集合环境合并。",
+      "hypotheses": "起始方向为存在，内层标记在每个块后翻转。",
+      "nonvacuity": "顶点相等和一阶存在可组成合法的闭句。",
+      "quantifiers": "对每个自然数层数存在高一层的封闭句子。",
+      "scope_and_credit": "与所引第六页的集合前缀定义对应。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "排除仅在空结构上才有差异的伪见证。",
+      "clause": "different",
+      "conclusion": "分歧图排除了一个下层句子在全体图上等价。",
+      "definitions": "等价的否定在相同图上计算两个句子的真值。",
+      "dependencies": "两个句子共用同一邻接关系和顶点集。",
+      "hypotheses": "双方初始均没有自由集合变量或自由顶点变量。",
+      "nonvacuity": "可以在单顶点图比较顶点存在性及其否定。",
+      "quantifiers": "每个固定的上层见证都需对所有下层句子区分。",
+      "scope_and_credit": "图上的严格性已有书面论证，需独立的形式化。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eaff8d1ed02615b928edd8836a89e6087cf737ff48fb280ba78844a3256c7bb5",
+  "repository": "lean4human/L4H-20261216-154658-DE7C-MonadicAlternationOnFiniteGraphs",
+  "reviewer_operation": "site-review-MJFoueGX4_bfe_gfl4SHMJXPA8TwQpFzRqjjqSTtr_c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "本题只用顶点相等、无向邻接和一元集合变量，排除自环且不要求平面表示。每个层级选择一个上层句子，下层每个竞争句子都必须在一个有限非空图上失败，符合讨论所引图版本。",
+  "source_digest": "79980780a5cdd4b98e76464bb8b6af62eaa8916d83c77281894e9f1d2ee1485a",
+  "target_id": "proposition"
+}
