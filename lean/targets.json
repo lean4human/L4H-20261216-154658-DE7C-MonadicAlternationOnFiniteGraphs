@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "381a53e465258a9f1dc6a7db7859324a0f71148ceaede6c6055cc1869f5477f0",
-      "source": {
-        "revision": "a862e9acc229db5ea8bdcdf7cd4e91ddc108899d",
-        "path": "README.md",
-        "sha256": "79980780a5cdd4b98e76464bb8b6af62eaa8916d83c77281894e9f1d2ee1485a",
-        "authors": [
-          "Oliver Matz",
-          "Nicole Schweikardt",
-          "Wolfgang Thomas"
-        ],
-        "locator": "Open Problem Garden, node 37448, Discussion, finite graphs",
-        "prior_credit": "The Garden cites Matz, Schweikardt and Thomas. Reiter states their graph result for undirected graphs as well as directed ones."
-      },
       "reading": {
         "en": {
           "statement": "On finite simple undirected graphs the MSO-alternation hierarchy is strict. For every $k\\ge 0$ some $\\Sigma_{k+1}$ sentence has no equivalent $\\Sigma_k$ sentence.",
@@ -37,7 +23,45 @@
           "title": "有限图上的集合量词交替",
           "value": "在有限简单图上，每增加一个交替量词块都能表达新的性质。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At level zero the syntax has no set block. One vertex and no edges is allowed. There is no order, root or connectivity assumption.",
+        "correspondence": {
+          "conclusion": "An upper sentence separates from each lower sentence on some finite graph.",
+          "correspondence": "The two conditions on G impose irreflexivity and symmetry. Renumbering transports adjacency and all predicate assignments, hence preserves truth by induction. Empty final blocks embed the lower level.",
+          "definitions": "Each finite vertex set has a numbering by Fin v. The body tests equality, adjacency and membership. Negation and conjunction generate Boolean operations. Existential vertex binding and negation give both first-order quantifiers. Each prefix block binds a tuple of vertex sets and flips the quantifier.",
+          "hypotheses": "Use a nonempty finite vertex set with equality and a single symmetric irreflexive adjacency relation. Monadic variables range over vertex sets. The first block is existential and the matrix is first-order.",
+          "reviewer": "site-review-MJFoueGX4_bfe_gfl4SHMJXPA8TwQpFzRqjjqSTtr_c",
+          "scope": "Uses the undirected graph convention in Section 2.2 of Reiter. There is no edge-set quantification. This conclusion is separate from the restricted picture question.",
+          "source_statement": "On finite simple undirected graphs the MSO-alternation hierarchy is strict. For every $k\\ge 0$ some $\\Sigma_{k+1}$ sentence has no equivalent $\\Sigma_k$ sentence."
+        },
+        "dependencies": "Mathlib finite indices, indexed inductive syntax and structural recursion. Predicate assignments range over all subsets.",
+        "domains": "Use a nonempty finite vertex set with equality and a single symmetric irreflexive adjacency relation. Monadic variables range over vertex sets. The first block is existential and the matrix is first-order.",
+        "evidence": {
+          "audit_sha256": "000f3c5a7e2c2b6e1295bf2b143699b5c2cff272d88597aa38016b0b36f7156d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eaff8d1ed02615b928edd8836a89e6087cf737ff48fb280ba78844a3256c7bb5"
+        },
+        "nonvacuity": "Two vertices admit an empty relation and a relation containing both ordered pairs of distinct vertices. An existential adjacency test distinguishes them.",
+        "preparer": "site-publication-a862e9acc229db5ea8bdcdf7cd4e91ddc108899d",
+        "reviewer": "site-review-MJFoueGX4_bfe_gfl4SHMJXPA8TwQpFzRqjjqSTtr_c",
+        "source_sha256": "79980780a5cdd4b98e76464bb8b6af62eaa8916d83c77281894e9f1d2ee1485a",
+        "target_digest": "381a53e465258a9f1dc6a7db7859324a0f71148ceaede6c6055cc1869f5477f0"
+      },
+      "source": {
+        "authors": [
+          "Oliver Matz",
+          "Nicole Schweikardt",
+          "Wolfgang Thomas"
+        ],
+        "locator": "Open Problem Garden, node 37448, Discussion, finite graphs",
+        "path": "README.md",
+        "prior_credit": "The Garden cites Matz, Schweikardt and Thomas. Reiter states their graph result for undirected graphs as well as directed ones.",
+        "revision": "a862e9acc229db5ea8bdcdf7cd4e91ddc108899d",
+        "sha256": "79980780a5cdd4b98e76464bb8b6af62eaa8916d83c77281894e9f1d2ee1485a"
+      },
+      "state": "ready",
+      "target_digest": "381a53e465258a9f1dc6a7db7859324a0f71148ceaede6c6055cc1869f5477f0"
     }
   }
 }
